@@ -29,9 +29,10 @@
 	<meta name="twitter:description" content="El arte es para compartirlo. Fotografía documental, de calle, retrato, paisaje y arquitectura desde Caracas, Venezuela.">
 	<meta name="twitter:image" content="https://images.pexels.com/photos/36068247/pexels-photo-36068247.jpeg?auto=compress&cs=tinysrgb&w=1200">
 	<meta name="twitter:image:alt" content="Edwin Mijares – Photo Arted | El Arte Es Para Compartirlo">
-	<link rel="icon" type="image/png" sizes="512x512" href="images/favicon.png?v=2">
-	<link rel="shortcut icon" type="image/png" href="images/favicon.png?v=2">
-	<link rel="apple-touch-icon" sizes="512x512" href="images/favicon.png?v=2">
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%23000000'/%3E%3Ctext x='256' y='262' text-anchor='middle' dominant-baseline='central' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='215' letter-spacing='6' fill='%23ffffff'%3EEM%3C/text%3E%3C/svg%3E">
+	<link rel="icon" type="image/png" sizes="512x512" href="images/favicon.png?v=3">
+	<link rel="shortcut icon" type="image/png" href="images/favicon.png?v=3">
+	<link rel="apple-touch-icon" sizes="512x512" href="images/favicon.png?v=3">
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
@@ -566,7 +567,11 @@
 		#contacto::before, #contacto::after,
 		#contacto .top-footer::before, #contacto .top-footer::after { display: none !important; content: none !important; background: none !important; }
 		#contacto > .container { position: relative; z-index: 2; width: 100%; margin-top: auto; }
-		#contacto .ct-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #1b1b27; }
+		#contacto .ct-bg {
+			position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #1b1b27;
+			-webkit-mask-image: linear-gradient(to bottom, transparent 0px, rgba(0,0,0,.45) 14px, rgba(0,0,0,.85) 28px, #000 44px, #000 100%);
+			mask-image: linear-gradient(to bottom, transparent 0px, rgba(0,0,0,.45) 14px, rgba(0,0,0,.85) 28px, #000 44px, #000 100%);
+		}
 		#contacto .ct-bg-photo {
 			position: absolute; top: 0; bottom: 0; right: 0; width: 64%;
 			background: url("https://images.pexels.com/photos/36068249/pexels-photo-36068249.jpeg?auto=compress&cs=tinysrgb&w=2000") center 44% / cover no-repeat;
@@ -577,8 +582,7 @@
 			position: absolute; inset: 0;
 			background:
 				linear-gradient(90deg, #1b1b27 0%, #1b1b27 36%, rgba(27,27,39,.92) 48%, rgba(27,27,39,.56) 60%, rgba(27,27,39,.16) 74%, rgba(27,27,39,.04) 100%),
-				linear-gradient(to top, rgba(27,27,39,.94) 0%, rgba(27,27,39,.68) 18%, rgba(27,27,39,0) 36%),
-				linear-gradient(to bottom, #1b1b27 0%, rgba(27,27,39,.95) 4%, rgba(27,27,39,.82) 8%, rgba(27,27,39,.63) 12%, rgba(27,27,39,.42) 16%, rgba(27,27,39,.23) 20%, rgba(27,27,39,.09) 24%, rgba(27,27,39,.02) 28%, rgba(27,27,39,0) 32%);
+				linear-gradient(to top, rgba(27,27,39,.94) 0%, rgba(27,27,39,.68) 18%, rgba(27,27,39,0) 36%);
 		}
 		#contacto .tp-contact h1, #contacto .tp-contact p, #contacto .bottom-footer { text-shadow: 0 2px 14px rgba(15,16,24,.75); }
 		#contacto .tp-contact .title-hd h1 { text-transform: none !important; }
@@ -611,6 +615,10 @@
 		footer .widget a:not(.ft-icon) { color: inherit; border-bottom: 1px solid rgba(233,196,106,.5); }
 		footer .widget a:not(.ft-icon):hover { color: #e9c46a; }
 		@media (max-width: 991px) {
+			#contacto .ct-bg {
+				-webkit-mask-image: linear-gradient(to bottom, transparent 0px, rgba(0,0,0,.45) 12px, rgba(0,0,0,.85) 24px, #000 36px, #000 100%);
+				mask-image: linear-gradient(to bottom, transparent 0px, rgba(0,0,0,.45) 12px, rgba(0,0,0,.85) 24px, #000 36px, #000 100%);
+			}
 			#contacto .ct-bg-photo {
 				width: 100%; left: 0;
 				background-position: center 26%;
@@ -619,7 +627,6 @@
 			}
 			#contacto .ct-bg-fade {
 				background:
-					linear-gradient(to bottom, #1b1b27 0%, rgba(27,27,39,.95) 2.5%, rgba(27,27,39,.82) 5%, rgba(27,27,39,.63) 7.5%, rgba(27,27,39,.42) 10%, rgba(27,27,39,.23) 12.5%, rgba(27,27,39,.09) 15%, rgba(27,27,39,.02) 17.5%, rgba(27,27,39,0) 20%),
 					linear-gradient(to top, #12141e 0%, rgba(18,20,30,.95) 24%, rgba(18,20,30,.86) 42%, rgba(18,20,30,.68) 51%, rgba(18,20,30,.28) 60%, rgba(18,20,30,0) 68%);
 			}
 		}
@@ -682,45 +689,27 @@
 		.ph-also { margin-top: 34px; padding: 20px 24px; background: rgba(255,255,255,.035); border-left: 3px solid #d4a53a; color: #c4c9d6; font-size: 15.5px; line-height: 1.7; }
 		.ph-also strong { color: #fff; font-family: "Poppins", sans-serif; }
 		#meritos .mt-btn { margin-right: 16px; }
-		/* Prensa: vista previa visual del enlace (miniatura Open Graph / captura del artículo) */
+		/* Prensa: fotografía propia como portada de cada publicación con zoom suave al pasar el cursor */
 		#prensa .ph-press .ph-body { padding: 18px 20px 22px; }
 		#prensa .pr-thumb {
 			position: relative; display: block; width: 100%;
 			aspect-ratio: 16 / 10; overflow: hidden;
-			background: radial-gradient(ellipse at 50% 35%, #1f2438 0%, #0e111b 78%);
+			background: #0e111b;
 			border-bottom: 1px solid rgba(255,255,255,.07);
 			text-decoration: none;
 		}
-		#prensa .pr-thumb.is-loading::before {
-			content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-			background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.06) 50%, transparent 75%);
-			background-size: 200% 100%;
-			animation: prShimmer 1.6s linear infinite;
-		}
-		@keyframes prShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 		#prensa .pr-thumb::after {
 			content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-			background: linear-gradient(to top, rgba(8,10,16,.80) 0%, rgba(8,10,16,.20) 36%, rgba(8,10,16,0) 64%);
+			background: linear-gradient(to top, rgba(8,10,16,.72) 0%, rgba(8,10,16,.14) 36%, rgba(8,10,16,0) 62%);
 		}
-		#prensa .pr-fallback {
-			position: absolute; inset: 0; z-index: 0;
-			display: flex; align-items: center; justify-content: center;
-			padding: 14px; text-align: center;
-			font-family: "Oswald", "Poppins", sans-serif; font-weight: 500;
-			font-size: 17px; letter-spacing: .08em; text-transform: uppercase;
-			color: rgba(233,196,106,.45);
-			transition: opacity .35s ease;
-		}
-		#prensa .pr-thumb.has-img .pr-fallback { opacity: 0; }
 		#prensa .pr-thumb img.pr-thumb-img {
 			position: absolute; inset: 0; width: 100%; height: 100%;
 			object-fit: cover; display: block; z-index: 1;
-			opacity: 0;
-			transition: opacity .45s ease, transform .75s cubic-bezier(.22,.61,.36,1);
+			transition: transform .75s cubic-bezier(.22,.61,.36,1);
+			will-change: transform;
 		}
-		#prensa .pr-thumb.has-img img.pr-thumb-img { opacity: 1; }
 		@media (hover: hover) {
-			#prensa .ph-card:hover .pr-thumb.has-img img.pr-thumb-img { transform: scale(1.06); }
+			#prensa .ph-card:hover .pr-thumb img.pr-thumb-img { transform: scale(1.08); }
 		}
 		#prensa .pr-domain {
 			position: absolute; left: 10px; bottom: 8px; z-index: 3;
@@ -734,8 +723,8 @@
 		#prensa .pr-domain span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 		#prensa .pr-domain img.pr-fav { width: 13px; height: 13px; border-radius: 3px; flex: 0 0 auto; display: block; }
 		@media (prefers-reduced-motion: reduce) {
-			#prensa .pr-thumb.is-loading::before { animation: none; }
 			#prensa .pr-thumb img.pr-thumb-img { transition: none; }
+			#prensa .ph-card:hover .pr-thumb img.pr-thumb-img { transform: none; }
 		}
 		/* Fotografías galardonadas: collage visual con laureles discretos y descripción revelada junto a los laureles al pasar el cursor o tocar */
 		#galardonadas .ph-grid { display: block; column-count: 3; column-gap: 14px; margin-top: 30px; }
@@ -1799,6 +1788,10 @@
 				</div>
 				<div class="ph-grid">
 					<article class="ph-card ph-press">
+						<a class="pr-thumb" href="https://gulfnews.com/world/googles-new-ai-lets-you-walk-fly-and-drive-through-your-imagination-1.500425839" target="_blank" rel="noopener" aria-label="Abrir publicación en Gulf News">
+							<img class="pr-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://images.pexels.com/photos/35747903/pexels-photo-35747903.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Edición digital y portada E-Paper – Gulf News">
+							<span class="pr-domain"><img class="pr-fav" src="https://www.google.com/s2/favicons?domain=gulfnews.com&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><span>gulfnews.com</span></span>
+						</a>
 						<div class="ph-body">
 							<span class="ph-kicker">Gulf News · Emiratos Árabes Unidos · 2026</span>
 							<h3 class="ph-title">Edición digital y portada E-Paper</h3>
@@ -1807,6 +1800,10 @@
 						</div>
 					</article>
 					<article class="ph-card ph-press">
+						<a class="pr-thumb" href="https://siete24.mx/mundo/advierten-crisis-de-soledad-y-salud-mental-en-europa/" target="_blank" rel="noopener" aria-label="Abrir publicación en Siete24 Noticias">
+							<img class="pr-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://images.pexels.com/photos/18262611/pexels-photo-18262611.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Advierten crisis de soledad y salud mental en Europa – Siete24 Noticias">
+							<span class="pr-domain"><img class="pr-fav" src="https://www.google.com/s2/favicons?domain=siete24.mx&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><span>siete24.mx</span></span>
+						</a>
 						<div class="ph-body">
 							<span class="ph-kicker">Siete24 Noticias · México · 2026</span>
 							<h3 class="ph-title">«Advierten crisis de soledad y salud mental en Europa»</h3>
@@ -1815,6 +1812,10 @@
 						</div>
 					</article>
 					<article class="ph-card ph-press">
+						<a class="pr-thumb" href="https://elindependiente.mx/opinion/2026/01/09/camino-a-la-cima/" target="_blank" rel="noopener" aria-label="Abrir publicación en El Independiente">
+							<img class="pr-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://images.pexels.com/photos/35522713/pexels-photo-35522713.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Camino a la cima – El Independiente">
+							<span class="pr-domain"><img class="pr-fav" src="https://www.google.com/s2/favicons?domain=elindependiente.mx&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><span>elindependiente.mx</span></span>
+						</a>
 						<div class="ph-body">
 							<span class="ph-kicker">El Independiente · México · 2026</span>
 							<h3 class="ph-title">«Camino a la cima» (Edición N.º 977 y web)</h3>
@@ -1823,6 +1824,10 @@
 						</div>
 					</article>
 					<article class="ph-card ph-press">
+						<a class="pr-thumb" href="https://www.debate.com.mx/opinion/sanar-un-acto-de-fe-20260515-0022.html" target="_blank" rel="noopener" aria-label="Abrir publicación en El Debate">
+							<img class="pr-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://images.pexels.com/photos/37091514/pexels-photo-37091514.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Sanar, un acto de fe – El Debate">
+							<span class="pr-domain"><img class="pr-fav" src="https://www.google.com/s2/favicons?domain=debate.com.mx&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><span>debate.com.mx</span></span>
+						</a>
 						<div class="ph-body">
 							<span class="ph-kicker">El Debate · México · 2026</span>
 							<h3 class="ph-title">«Sanar, un acto de fe»</h3>
@@ -1831,14 +1836,22 @@
 						</div>
 					</article>
 					<article class="ph-card ph-press">
+						<a class="pr-thumb" href="https://benuanta.id/mix-and-match-outfit-ke-pantai-tampil-kece-dan-nyaman/" target="_blank" rel="noopener" aria-label="Abrir publicación en Benuanta">
+							<img class="pr-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://images.pexels.com/photos/35894013/pexels-photo-35894013.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Estilo y moda de playa – Benuanta">
+							<span class="pr-domain"><img class="pr-fav" src="https://www.google.com/s2/favicons?domain=benuanta.id&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><span>benuanta.id</span></span>
+						</a>
 						<div class="ph-body">
-							<span class="ph-kicker">Zee News · India · 2026</span>
-							<h3 class="ph-title">Web Stories · Estilo de vida</h3>
-							<p class="ph-text">Fotografía utilizada en una de las cadenas informativas y portales digitales con mayor alcance en Asia.</p>
-							<a class="ph-link" href="https://zeenews.india.com/telugu/web-stories/lifestyle/hair-fall-control-vitamins-that-actually-work-to-reduce-hair-loss-284153" target="_blank" rel="noopener">Ver publicación ↗</a>
+							<span class="ph-kicker">Benuanta · Indonesia · 2026</span>
+							<h3 class="ph-title">Estilo y moda de playa · Sección Estilo de vida</h3>
+							<p class="ph-text">Fotografía costera seleccionada por el portal informativo indonesio para ilustrar su artículo sobre tendencias y estilo de playa.</p>
+							<a class="ph-link" href="https://benuanta.id/mix-and-match-outfit-ke-pantai-tampil-kece-dan-nyaman/" target="_blank" rel="noopener">Ver publicación ↗</a>
 						</div>
 					</article>
 					<article class="ph-card ph-press">
+						<a class="pr-thumb" href="https://www.idntimes.com/men/attitude/ngaku-gentlemen-coba-lihat-dulu-kamu-masuk-kategori-yang-mana-c1c2-01-3lbgd-p6c7p9" target="_blank" rel="noopener" aria-label="Abrir publicación en IDN Times">
+							<img class="pr-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://images.pexels.com/photos/34224127/pexels-photo-34224127.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Ediciones digitales de estilo y cultura – IDN Times">
+							<span class="pr-domain"><img class="pr-fav" src="https://www.google.com/s2/favicons?domain=idntimes.com&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><span>idntimes.com</span></span>
+						</a>
 						<div class="ph-body">
 							<span class="ph-kicker">IDN Times · Indonesia · 2026</span>
 							<h3 class="ph-title">Ediciones digitales de estilo y cultura</h3>
@@ -1847,6 +1860,10 @@
 						</div>
 					</article>
 					<article class="ph-card ph-press">
+						<a class="pr-thumb" href="https://runrun.es/noticias/605414/el-mananero-del-17-de-abril-que-se-puede-esperar-de-la-gestion-de-barrett-en-venezuela/" target="_blank" rel="noopener" aria-label="Abrir publicación en Runrun.es">
+							<img class="pr-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HF-z3e-WMAAPYah?format=jpg&name=900x900" alt="Prensa digital venezolana – Runrun.es" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://wsrv.nl/?url='+encodeURIComponent(this.src)+'&w=900&output=jpg';}">
+							<span class="pr-domain"><img class="pr-fav" src="https://www.google.com/s2/favicons?domain=runrun.es&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><span>runrun.es</span></span>
+						</a>
 						<div class="ph-body">
 							<span class="ph-kicker">Runrun.es · Venezuela · 2026</span>
 							<h3 class="ph-title">Prensa digital venezolana</h3>
@@ -1855,6 +1872,10 @@
 						</div>
 					</article>
 					<article class="ph-card ph-press">
+						<a class="pr-thumb" href="https://www.femina.se/skonhet/nostalgiska-parfymtrenden-tillbaka-i-mogen-form/11346671" target="_blank" rel="noopener" aria-label="Abrir publicación en Femina">
+							<img class="pr-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://images.pexels.com/photos/35761974/pexels-photo-35761974.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Revista editorial europea – Femina">
+							<span class="pr-domain"><img class="pr-fav" src="https://www.google.com/s2/favicons?domain=femina.se&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><span>femina.se</span></span>
+						</a>
 						<div class="ph-body">
 							<span class="ph-kicker">Femina · Suecia · 2026</span>
 							<h3 class="ph-title">Revista editorial europea</h3>
@@ -1863,11 +1884,15 @@
 						</div>
 					</article>
 					<article class="ph-card ph-press">
+						<a class="pr-thumb" href="https://theavidoutdoorsman.com/camper-says-they-left-in-the-middle-of-the-night-after-a-mountain-lion-kept-prowling-around-their-site/" target="_blank" rel="noopener" aria-label="Abrir publicación en The Avid Outdoorsman">
+							<img class="pr-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://images.pexels.com/photos/35133225/pexels-photo-35133225.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Crónica de campamento y vida silvestre – The Avid Outdoorsman">
+							<span class="pr-domain"><img class="pr-fav" src="https://www.google.com/s2/favicons?domain=theavidoutdoorsman.com&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><span>theavidoutdoorsman.com</span></span>
+						</a>
 						<div class="ph-body">
-							<span class="ph-kicker">Waterloo Region Museum · Canadá · 2026</span>
-							<h3 class="ph-title">Programación cultural oficial</h3>
-							<p class="ph-text">Fotografía de naturaleza seleccionada para la agenda oficial de actividades del museo en Ontario, Canadá.</p>
-							<a class="ph-link" href="https://calendar.waterlooregionmuseum.ca/EventsList/Detail/2026-05-23-1000-Forest-Walk-Forest-Therapy/" target="_blank" rel="noopener">Ver publicación ↗</a>
+							<span class="ph-kicker">The Avid Outdoorsman · Estados Unidos · 2026</span>
+							<h3 class="ph-title">Crónica de campamento y vida silvestre</h3>
+							<p class="ph-text">Fotografía publicada en el medio especializado en naturaleza y vida al aire libre para ilustrar una historia real de campamento nocturno.</p>
+							<a class="ph-link" href="https://theavidoutdoorsman.com/camper-says-they-left-in-the-middle-of-the-night-after-a-mountain-lion-kept-prowling-around-their-site/" target="_blank" rel="noopener">Ver publicación ↗</a>
 						</div>
 					</article>
 				</div>
@@ -2842,271 +2867,6 @@
 				}
 			});
 		}
-
-		// ---------- Prensa: miniaturas automáticas de vista previa de cada enlace ----------
-		(function () {
-			var cards = [].slice.call(document.querySelectorAll('#prensa .ph-card.ph-press'));
-			if (!cards.length) return;
-			var CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
-			function readCache(key) {
-				try {
-					var raw = localStorage.getItem(key);
-					if (!raw) return null;
-					var obj = JSON.parse(raw);
-					if (obj && obj.url && (Date.now() - obj.ts) < CACHE_TTL) return obj.url;
-				} catch (e) {}
-				return null;
-			}
-			function writeCache(key, url) {
-				try { localStorage.setItem(key, JSON.stringify({ url: url, ts: Date.now() })); } catch (e) {}
-			}
-			function fetchJsonTimeout(url, ms) {
-				return new Promise(function (resolve) {
-					var done = false;
-					var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-					var tid = setTimeout(function () {
-						if (!done) { done = true; if (ctrl) try { ctrl.abort(); } catch (e) {} resolve(null); }
-					}, ms || 7500);
-					fetch(url, ctrl ? { signal: ctrl.signal } : {})
-						.then(function (r) { return r.ok ? r.json() : null; })
-						.then(function (d) { if (!done) { done = true; clearTimeout(tid); resolve(d); } })
-						.catch(function () { if (!done) { done = true; clearTimeout(tid); resolve(null); } });
-				});
-			}
-			function fetchTextTimeout(url, ms) {
-				return new Promise(function (resolve) {
-					var done = false;
-					var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-					var tid = setTimeout(function () {
-						if (!done) { done = true; if (ctrl) try { ctrl.abort(); } catch (e) {} resolve(null); }
-					}, ms || 7500);
-					fetch(url, ctrl ? { signal: ctrl.signal } : {})
-						.then(function (r) { return r.ok ? r.text() : null; })
-						.then(function (t) { if (!done) { done = true; clearTimeout(tid); resolve(t); } })
-						.catch(function () { if (!done) { done = true; clearTimeout(tid); resolve(null); } });
-				});
-			}
-			function parseOgImage(html, baseUrl) {
-				if (!html || typeof html !== 'string') return null;
-				var headEnd = html.search(/<\/head>/i);
-				var slice = headEnd > 0 ? html.slice(0, Math.min(headEnd + 200, 120000)) : html.slice(0, 120000);
-				var patterns = [
-					/<meta[^>]+(?:property|name)=["'](?:og:image:secure_url|og:image|twitter:image|twitter:image:src)["'][^>]+content=["']([^"']+)["']/i,
-					/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image:secure_url|og:image|twitter:image|twitter:image:src)["']/i,
-					/<link[^>]+rel=["']image_src["'][^>]+href=["']([^"']+)["']/i
-				];
-				for (var i = 0; i < patterns.length; i++) {
-					var m = slice.match(patterns[i]);
-					if (m && m[1]) {
-						var u = m[1].replace(/&amp;/g, '&').trim();
-						if (!u || /^data:/i.test(u)) continue;
-						try { return new URL(u, baseUrl).href; } catch (e) { return u; }
-					}
-				}
-				return null;
-			}
-			// Cola ligera (máximo 2 consultas simultáneas) para evitar bloqueos por ráfaga
-			var queue = [], activeJobs = 0, MAX_CONC = 2;
-			function enqueue(fn) {
-				queue.push(fn);
-				pump();
-			}
-			function pump() {
-				while (activeJobs < MAX_CONC && queue.length) {
-					var job = queue.shift();
-					activeJobs++;
-					job(function () { activeJobs--; pump(); });
-				}
-			}
-
-			function loadPreview(card) {
-				if (card.getAttribute('data-pr-loaded')) return;
-				card.setAttribute('data-pr-loaded', '1');
-				var link = card.querySelector('a.ph-link[href^="http"]');
-				if (!link) return;
-				var href = link.getAttribute('href');
-				var cleanUrl = href.split('#')[0];
-				var host = '';
-				try { host = new URL(cleanUrl).hostname.replace(/^www\./, ''); } catch (e) {}
-				var kicker = card.querySelector('.ph-kicker');
-				var titleEl = card.querySelector('.ph-title');
-				var outlet = kicker ? kicker.textContent.split('·')[0].trim() : host;
-
-				var wrap = document.createElement('a');
-				wrap.className = 'pr-thumb is-loading';
-				wrap.href = href;
-				wrap.target = '_blank';
-				wrap.rel = 'noopener';
-				wrap.setAttribute('aria-label', 'Abrir publicación en ' + outlet);
-
-				var fb = document.createElement('span');
-				fb.className = 'pr-fallback';
-				fb.textContent = outlet || host;
-				wrap.appendChild(fb);
-
-				var img = document.createElement('img');
-				img.className = 'pr-thumb-img';
-				img.alt = (titleEl ? titleEl.textContent.trim() + ' – ' : '') + outlet;
-				img.loading = 'lazy';
-				img.decoding = 'async';
-				img.referrerPolicy = 'no-referrer';
-				wrap.appendChild(img);
-
-				if (host) {
-					var dom = document.createElement('span');
-					dom.className = 'pr-domain';
-					var fav = document.createElement('img');
-					fav.className = 'pr-fav';
-					fav.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=64';
-					fav.alt = '';
-					fav.loading = 'lazy';
-					fav.onerror = function () { fav.style.display = 'none'; };
-					var domTxt = document.createElement('span');
-					domTxt.textContent = host;
-					dom.appendChild(fav);
-					dom.appendChild(domTxt);
-					wrap.appendChild(dom);
-				}
-
-				card.insertBefore(wrap, card.firstChild);
-
-				var cacheKey = 'pr_og_v2_' + cleanUrl;
-				var manualThumb = card.getAttribute('data-thumb');
-
-				function loadImgUrl(url, allowProxy, onOk, onFail) {
-					var probe = new Image();
-					probe.referrerPolicy = 'no-referrer';
-					probe.onload = function () {
-						if (probe.naturalWidth >= 120 && probe.naturalHeight >= 80) {
-							img.src = url;
-							wrap.classList.remove('is-loading');
-							wrap.classList.add('has-img');
-							if (onOk) onOk(url);
-						} else if (allowProxy) {
-							var prox = 'https://wsrv.nl/?url=' + encodeURIComponent(url) + '&w=900&output=jpg';
-							loadImgUrl(prox, false, onOk, onFail);
-						} else if (onFail) {
-							onFail();
-						}
-					};
-					probe.onerror = function () {
-						if (allowProxy) {
-							var prox = 'https://wsrv.nl/?url=' + encodeURIComponent(url) + '&w=900&output=jpg';
-							loadImgUrl(prox, false, onOk, onFail);
-						} else if (onFail) {
-							onFail();
-						}
-					};
-					probe.src = url;
-				}
-
-				function tryMshotSmart(attempt, done) {
-					var mUrl = 'https://s.wordpress.com/mshots/v1/' + encodeURIComponent(cleanUrl) + '?w=800&h=500' + (attempt ? '&r=' + attempt : '');
-					var probe = new Image();
-					probe.referrerPolicy = 'no-referrer';
-					probe.onload = function () {
-						// Rechaza la imagen de espera 400x300 de WordPress ("Generating Preview...")
-						var isPlaceholder = (probe.naturalWidth === 400 && probe.naturalHeight === 300) || probe.naturalWidth < 450;
-						if (!isPlaceholder) {
-							img.src = mUrl;
-							wrap.classList.remove('is-loading');
-							wrap.classList.add('has-img');
-							if (done) done();
-						} else if (attempt < 2) {
-							setTimeout(function () { tryMshotSmart(attempt + 1, done); }, 4500);
-						} else {
-							wrap.classList.remove('is-loading');
-							if (done) done();
-						}
-					};
-					probe.onerror = function () {
-						wrap.classList.remove('is-loading');
-						if (done) done();
-					};
-					probe.src = mUrl;
-				}
-
-				function fallbackScreenshot(done) {
-					var thumUrl = 'https://image.thum.io/get/width/800/crop/500/noanimate/' + cleanUrl;
-					var probe = new Image();
-					probe.referrerPolicy = 'no-referrer';
-					probe.onload = function () {
-						if (probe.naturalWidth >= 200 && probe.naturalHeight >= 120) {
-							img.src = thumUrl;
-							wrap.classList.remove('is-loading');
-							wrap.classList.add('has-img');
-							if (done) done();
-						} else {
-							tryMshotSmart(0, done);
-						}
-					};
-					probe.onerror = function () { tryMshotSmart(0, done); };
-					probe.src = thumUrl;
-				}
-
-				if (manualThumb) {
-					loadImgUrl(manualThumb, true, null, function () { fallbackScreenshot(); });
-					return;
-				}
-				var cached = readCache(cacheKey);
-				if (cached) {
-					loadImgUrl(cached, true, null, function () {
-						try { localStorage.removeItem(cacheKey); } catch (e) {}
-						fallbackScreenshot();
-					});
-					return;
-				}
-
-				enqueue(function (done) {
-					if (typeof fetch !== 'function') { fallbackScreenshot(done); return; }
-					// 1) Extrae og:image / twitter:image directo del HTML vía allorigins
-					fetchJsonTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent(cleanUrl), 7000)
-						.then(function (res) {
-							var og = res && res.contents ? parseOgImage(res.contents, cleanUrl) : null;
-							if (og) return og;
-							// 2) Segundo extractor HTML vía codetabs
-							return fetchTextTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(cleanUrl), 7000)
-								.then(function (txt) { return parseOgImage(txt, cleanUrl); });
-						})
-						.then(function (og) {
-							if (og) return og;
-							// 3) Microlink solo como respaldo puntual (sin saturar su límite de ráfaga)
-							return fetchJsonTimeout('https://api.microlink.io/?url=' + encodeURIComponent(cleanUrl), 7000)
-								.then(function (res) {
-									var d = res && res.data;
-									return d && ((d.image && d.image.url) || (d.screenshot && d.screenshot.url)) || null;
-								});
-						})
-						.then(function (og) {
-							if (og) {
-								loadImgUrl(og, true, function (finalUrl) {
-									writeCache(cacheKey, finalUrl);
-									done();
-								}, function () {
-									fallbackScreenshot(done);
-								});
-							} else {
-								fallbackScreenshot(done);
-							}
-						})
-						.catch(function () { fallbackScreenshot(done); });
-				});
-			}
-
-			if ('IntersectionObserver' in window) {
-				var prIo = new IntersectionObserver(function (entries) {
-					entries.forEach(function (en) {
-						if (en.isIntersecting) {
-							loadPreview(en.target);
-							prIo.unobserve(en.target);
-						}
-					});
-				}, { rootMargin: '450px 0px' });
-				cards.forEach(function (c) { prIo.observe(c); });
-			} else {
-				cards.forEach(loadPreview);
-			}
-		})();
 
 		// ---------- Visor de revistas ----------
 		var mag = document.getElementById('mag');
